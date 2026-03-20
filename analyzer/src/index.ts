@@ -26,16 +26,31 @@ import { convertToOrderedObjects } from './modules';
 //   const staticTrillCount = trills.filter(t => !t.isMoving).length;
 //   const avgTrillLength = trills.reduce((sum, t) => sum + t.noteCount, 0) / trills.length;
   
-//   // console.log(chalk.gray(`moving trills: ${movingTrillCount}`));
-//   // console.log(chalk.gray(`static trills: ${staticTrillCount}`));
+//   console.log(chalk.gray(`moving trills: ${movingTrillCount}`));
+//   console.log(chalk.gray(`static trills: ${staticTrillCount}`));
 //   trillAnalyzer.printResults(trills);
 //   console.log(`average trill length: ${chalk.bold(`${avgTrillLength.toFixed(1)} notes`)}`);
   
 //   // Find the longest trill
 //   const longestTrill = trills.reduce((max, t) => t.noteCount > max.noteCount ? t : max);
 //   const longestDisplay = longestTrill.buttonPairs
-//     .map(([b1, b2]) => `${b1} to ${b2}`)
+//     .map(([b1, b2]) => `${b1!.location.index + 1} to ${b2!.location.index}`)
 //     .join(' -> ');
+
+//   trills.forEach((t, i) => {
+//     const display = t.buttonPairs
+//       .map(([b1, b2]) => `${b1!.location.index + 1} to ${b2!.location.index}`)
+//       .join(' -> ');
+
+//     console.log(chalk.gray(`trill #${i + 1}: ${display} (${t.noteCount} notes)${t.isMoving ? ' [moving]' : ''}`));
+
+//     t.segments.forEach((segment, j) => {
+//       segment.notes.forEach((note, k) => {
+//         console.log(chalk.gray(`  segment ${j + 1}, note ${k + 1}: button ${note.location.index + 1} ${NoteType[note.type]} at beat ${note.beatTime.toFixed(2)}`));
+//       });
+//     });
+    
+//   });
   
 //   console.log(`longest trill: noteCollection #${longestTrill.buttonPairs[0]![0]!.parentCollection!.order} to #${longestTrill.buttonPairs[longestTrill.buttonPairs.length - 1]![1]!.parentCollection!.order} ${chalk.bold(`(${longestTrill.noteCount} notes)`)}`);
 // }

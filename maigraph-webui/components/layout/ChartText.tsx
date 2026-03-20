@@ -5,7 +5,26 @@ import { injectAnnotationsWithComponent } from "../analysis/Annotation";
 export default function ChartText({ text }: { text: string }) {
   const { analysisData } = useAnalysisData();
 
-  const highlighted = injectAnnotationsWithComponent(text, analysisData.flatMap(({ annotations }) => annotations), ({ children }) => <span className="bg-red-300">{children}</span>);
+  const highlighted = injectAnnotationsWithComponent(
+    text,
+    analysisData.flatMap(({ annotations }) => annotations),
+    ({ children }) => {
+      const parts = text.split(/({.*?})/g);
+      return (
+        <>
+          {parts.map((part, index) =>
+            part.startsWith("{") && part.endsWith("}") ? (
+              <span key={index}>{part}</span>
+            ) : (
+              <span key={index} className="bg-red-300">
+                {part}
+              </span>
+            )
+          )}
+        </>
+      );
+    }
+  );
 
   return (
     <div className="">

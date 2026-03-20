@@ -117,6 +117,14 @@ app.post('/analyze', (req, res) => {
     {
       flavor: 'trill',
       annotations: annotationsByStringIndex,
+      annotationDetails: annotationsByStringIndex.map(([start, end]) => {
+        const textualAnnotation = inputSequence.substring(start!, end! + 1);
+        return {
+          text: textualAnnotation,
+          start,
+          end
+        };
+      }),
       details: {
         ...results,
         trills: trills.map(trill => ({
